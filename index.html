@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CALCULUS PRO - Advanced Calculus Calculator</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/mathjs@11.9.1/lib/browser/math.js"></script>
+</head>
+<body>
+    <div class="calculator">
+        <!-- Header -->
+        <div class="calculator-header">
+            <h1>CALCULUS PRO</h1>
+            <h2>ADVANCED CALCULUS CALCULATOR</h2>
+        </div>
+
+        <!-- Mode Selection -->
+        <div class="mode-tabs">
+            <button class="mode-tab active" data-mode="limit">
+                <i class="fas fa-chart-line"></i> LIMIT
+            </button>
+            <button class="mode-tab" data-mode="derivative">
+                <i class="fas fa-sliders-h"></i> TURUNAN
+            </button>
+            <button class="mode-tab" data-mode="integral">
+                <i class="fas fa-integral"></i> INTEGRAL
+            </button>
+            <button class="mode-tab" data-mode="scientific">
+                <i class="fas fa-calculator"></i> SCIENTIFIC
+            </button>
+        </div>
+
+        <!-- Info Bar -->
+        <div class="info-bar">
+            <div class="info-item">
+                <div class="info-label">MODE</div>
+                <div class="info-value" id="modeDisplay">CALCULUS</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">STATUS</div>
+                <div class="info-value ready" id="statusDisplay">READY</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">PRECISION</div>
+                <div class="info-value" id="precisionDisplay">HIGH</div>
+            </div>
+            <div class="info-item">
+                <div class="info-label">TIME</div>
+                <div class="info-value" id="currentTime">00:00</div>
+            </div>
+        </div>
+
+        <!-- Main Calculator Area -->
+        <div class="main-calculator">
+            <!-- Function Input Section -->
+            <div class="function-section">
+                <div class="section-title">
+                    <i class="fas fa-function"></i> INPUT FUNGSI MATEMATIKA
+                </div>
+                
+                <div class="function-input-group">
+                    <label class="input-label">f(x) =</label>
+                    <input type="text" class="function-input" id="functionInput" 
+                           placeholder="Masukkan fungsi, contoh: x^2 + 3*x - 5" 
+                           value="x^2 + 3*x - 5">
+                    <div class="input-hint">
+                        Gunakan: +, -, *, /, ^, sin(x), cos(x), tan(x), ln(x), log(x), exp(x), sqrt(x)
+                    </div>
+                </div>
+
+                <!-- Limit Calculator -->
+                <div class="calculator-mode active" id="limitMode">
+                    <div class="mode-title">
+                        <i class="fas fa-chart-line"></i> KALKULATOR LIMIT
+                    </div>
+                    
+                    <div class="input-group">
+                        <label class="input-label">x →</label>
+                        <input type="text" class="mode-input" id="limitPointInput" 
+                               placeholder="Masukkan nilai limit, contoh: 2, ∞, -∞" 
+                               value="2">
+                    </div>
+                    
+                    <div class="button-group">
+                        <button class="calc-btn action-btn" id="calculateLimitBtn">
+                            <i class="fas fa-play"></i> HITUNG LIMIT
+                        </button>
+                        <button class="calc-btn function-btn" id="limitInfBtn">
+                            x → ∞
+                        </button>
+                        <button class="calc-btn function-btn" id="limitZeroBtn">
+                            x → 0
+                        </button>
+                    </div>
+                    
+                    <div class="result-display" id="limitResult">
+                        <div class="result-label">HASIL LIMIT:</div>
+                        <div class="result-value" id="limitResultValue">-</div>
+                    </div>
+                </div>
+
+                <!-- Derivative Calculator -->
+                <div class="calculator-mode" id="derivativeMode">
+                    <div class="mode-title">
+                        <i class="fas fa-sliders-h"></i> KALKULATOR TURUNAN
+                    </div>
+                    
+                    <div class="input-group">
+                        <label class="input-label">Turunan ke-</label>
+                        <select class="mode-input" id="derivativeOrder">
+                            <option value="1">1 (Pertama)</option>
+                            <option value="2">2 (Kedua)</option>
+                            <option value="3">3 (Ketiga)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="button-group">
+                        <button class="calc-btn action-btn" id="calculateDerivativeBtn">
+                            <i class="fas fa-play"></i> HITUNG TURUNAN
+                        </button>
+                        <button class="calc-btn function-btn" id="simplifyDerivativeBtn">
+                            <i class="fas fa-bolt"></i> SEDERHANAKAN
+                        </button>
+                    </div>
+                    
+                    <div class="result-display" id="derivativeResult">
+                        <div class="result-label">HASIL TURUNAN:</div>
+                        <div class="result-value" id="derivativeResultValue">-</div>
+                    </div>
+                </div>
+
+                <!-- Integral Calculator -->
+                <div class="calculator-mode" id="integralMode">
+                    <div class="mode-title">
+                        <i class="fas fa-integral"></i> KALKULATOR INTEGRAL
+                    </div>
+                    
+                    <div class="input-group-row">
+                        <div class="input-group">
+                            <label class="input-label">Dari a =</label>
+                            <input type="text" class="mode-input" id="integralLower" 
+                                   placeholder="Batas bawah" value="0">
+                        </div>
+                        <div class="input-group">
+                            <label class="input-label">Sampai b =</label>
+                            <input type="text" class="mode-input" id="integralUpper" 
+                                   placeholder="Batas atas" value="1">
+                        </div>
+                    </div>
+                    
+                    <div class="button-group">
+                        <button class="calc-btn action-btn" id="calculateIntegralBtn">
+                            <i class="fas fa-play"></i> HITUNG INTEGRAL TENTU
+                        </button>
+                        <button class="calc-btn function-btn" id="calculateIndefiniteBtn">
+                            <i class="fas fa-infinity"></i> INTEGRAL TAK TENTU
+                        </button>
+                    </div>
+                    
+                    <div class="result-display" id="integralResult">
+                        <div class="result-label">HASIL INTEGRAL:</div>
+                        <div class="result-value" id="integralResultValue">-</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Scientific Calculator -->
+            <div class="scientific-section">
+                <div class="section-title">
+                    <i class="fas fa-calculator"></i> KALKULATOR ILMIAH
+                </div>
+                
+                <div class="display-area">
+                    <div class="display-screen">
+                        <div class="expression-display" id="expressionDisplay">0</div>
+                        <div class="result-display">
+                            <div class="result-text" id="resultDisplay">0</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="keypad-grid">
+                    <!-- Row 1 -->
+                    <button class="calc-btn function-btn" data-func="sin">
+                        sin
+                    </button>
+                    <button class="calc-btn function-btn" data-func="cos">
+                        cos
+                    </button>
+                    <button class="calc-btn function-btn" data-func="tan">
+                        tan
+                    </button>
+                    <button class="calc-btn clear-btn" id="clearBtn">
+                        CE
+                    </button>
+                    
+                    <!-- Row 2 -->
+                    <button class="calc-btn function-btn" data-func="ln">
+                        ln
+                    </button>
+                    <button class="calc-btn function-btn" data-func="log">
+                        log
+                    </button>
+                    <button class="calc-btn function-btn" data-func="sqrt">
+                        √
+                    </button>
+                    <button class="calc-btn clear-btn" id="clearAllBtn">
+                        AC
+                    </button>
+                    
+                    <!-- Row 3 -->
+                    <button class="calc-btn number-btn" data-num="7">
+                        7
+                    </button>
+                    <button class="calc-btn number-btn" data-num="8">
+                        8
+                    </button>
+                    <button class="calc-btn number-btn" data-num="9">
+                        9
+                    </button>
+                    <button class="calc-btn operator-btn" data-op="/">
+                        ÷
+                    </button>
+                    
+                    <!-- Row 4 -->
+                    <button class="calc-btn number-btn" data-num="4">
+                        4
+                    </button>
+                    <button class="calc-btn number-btn" data-num="5">
+                        5
+                    </button>
+                    <button class="calc-btn number-btn" data-num="6">
+                        6
+                    </button>
+                    <button class="calc-btn operator-btn" data-op="*">
+                        ×
+                    </button>
+                    
+                    <!-- Row 5 -->
+                    <button class="calc-btn number-btn" data-num="1">
+                        1
+                    </button>
+                    <button class="calc-btn number-btn" data-num="2">
+                        2
+                    </button>
+                    <button class="calc-btn number-btn" data-num="3">
+                        3
+                    </button>
+                    <button class="calc-btn operator-btn" data-op="-">
+                        −
+                    </button>
+                    
+                    <!-- Row 6 -->
+                    <button class="calc-btn number-btn" data-num="0">
+                        0
+                    </button>
+                    <button class="calc-btn operator-btn" data-op=".">
+                        .
+                    </button>
+                    <button class="calc-btn function-btn" data-func="(">
+                        (
+                    </button>
+                    <button class="calc-btn function-btn" data-func=")">
+                        )
+                    </button>
+                    
+                    <!-- Row 7 -->
+                    <button class="calc-btn function-btn" data-func="^">
+                        x^y
+                    </button>
+                    <button class="calc-btn function-btn" data-func="pi">
+                        π
+                    </button>
+                    <button class="calc-btn function-btn" data-func="e">
+                        e
+                    </button>
+                    <button class="calc-btn operator-btn" data-op="+">
+                        +
+                    </button>
+                    
+                    <!-- Row 8 -->
+                    <button class="calc-btn function-btn" data-func="exp">
+                        e^x
+                    </button>
+                    <button class="calc-btn function-btn" data-func="abs">
+                        |x|
+                    </button>
+                    <button class="calc-btn memory-btn" id="memoryStoreBtn">
+                        M+
+                    </button>
+                    <button class="calc-btn equals-btn" id="equalsBtn">
+                        =
+                    </button>
+                </div>
+
+                <!-- Quick Functions -->
+                <div class="quick-functions">
+                    <div class="quick-title">FUNGSI CEPAT</div>
+                    <div class="quick-grid">
+                        <button class="calc-btn quick-btn" data-func="x^2">
+                            x²
+                        </button>
+                        <button class="calc-btn quick-btn" data-func="x^3">
+                            x³
+                        </button>
+                        <button class="calc-btn quick-btn" data-func="1/x">
+                            1/x
+                        </button>
+                        <button class="calc-btn quick-btn" data-func="sin(x)^2">
+                            sin²
+                        </button>
+                        <button class="calc-btn quick-btn" data-func="cos(x)^2">
+                            cos²
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- History Section -->
+        <div class="history-section">
+            <div class="section-title">
+                <i class="fas fa-history"></i> RIWAYAT PERHITUNGAN
+            </div>
+            
+            <div class="history-controls">
+                <button class="calc-btn history-btn" id="clearHistoryBtn">
+                    <i class="fas fa-trash"></i> HAPUS RIWAYAT
+                </button>
+                <button class="calc-btn history-btn" id="copyHistoryBtn">
+                    <i class="fas fa-copy"></i> SALIN SEMUA
+                </button>
+                <button class="calc-btn history-btn" id="saveHistoryBtn">
+                    <i class="fas fa-save"></i> SIMPAN
+                </button>
+            </div>
+            
+            <div class="history-list" id="historyList">
+                <!-- History items will be added here -->
+                <div class="history-item">
+                    <div class="history-type">LIMIT</div>
+                    <div class="history-expression">lim(x→2) x² + 3x - 5</div>
+                    <div class="history-result">5</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="calculator-footer">
+            <div class="footer-status">
+                <div class="status-led" id="powerLed"></div>
+                <span class="footer-text">CALCULUS PRO v3.0 | <span id="powerStatus">ONLINE</span></span>
+            </div>
+            <div class="footer-info">
+                <div class="footer-item">
+                    <i class="fas fa-lightbulb"></i> Contoh Fungsi: x^2, sin(x), exp(x), ln(x+1)
+                </div>
+                <div class="footer-item">
+                    <i class="fas fa-code"></i> Powered by Math.js
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
